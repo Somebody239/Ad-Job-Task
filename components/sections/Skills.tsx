@@ -1,68 +1,95 @@
 "use client";
 import React from "react";
-import { GlowingEffect } from "@/components/ui/glowing-effect";
 import { useScrollSection } from "@/components/ui/sticky-scroll-section";
 import { useTransform, motion, useMotionValue } from "framer-motion";
 import {
-    Figma,
-    PenTool,
+    Handshake,
     Search,
     Layout,
-    Code,
+    PenTool,
     Eye,
-    MessageSquare,
-    Heart,
-    Lightbulb,
-    Handshake
+    UserCheck,
+    ArrowUpRight
 } from "lucide-react";
-
-interface SkillCardProps {
-    title: string;
-    description: string;
-    icon: React.ReactNode;
-}
-
-const SkillCard = ({ title, description, icon }: SkillCardProps) => {
-    return (
-        <div className="relative h-40 w-full rounded-xl bg-neutral-900/50 p-5 flex flex-col justify-between border border-white/10 overflow-hidden group">
-            <GlowingEffect
-                spread={40}
-                glow={true}
-                disabled={false}
-                proximity={64}
-                inactiveZone={0.01}
-                borderWidth={2}
-            />
-            <div className="relative z-10">
-                <div className="mb-3 text-emerald-400 group-hover:scale-110 transition-transform duration-300">
-                    {icon}
-                </div>
-                <h3 className="text-lg font-bold text-white mb-1">{title}</h3>
-                <p className="text-xs text-neutral-400 leading-tight">{description}</p>
-            </div>
-        </div>
-    );
-};
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogDescription,
+    DialogTrigger,
+} from "@/components/ui/dialog";
 
 export function Skills() {
     const sectionProgress = useScrollSection();
     const defaultProgress = useMotionValue(0);
     const progress = sectionProgress || defaultProgress;
 
-    // Adjusted for 160vh container (Content reveals 0.05 to 0.20, hold 0.20-0.28)
-
+    // Adjusted for 150vh container (Content reveals 0.05 to 0.18)
     const titleOpacity = useTransform(progress, [0.05, 0.08], [0, 1]);
 
-    // Technical Skills
-    const techRow1Opacity = useTransform(progress, [0.08, 0.12], [0, 1]);
-    const techRow1Y = useTransform(progress, [0.08, 0.12], [20, 0]);
-
-    const techRow2Opacity = useTransform(progress, [0.11, 0.15], [0, 1]);
-    const techRow2Y = useTransform(progress, [0.11, 0.15], [20, 0]);
-
-    // Soft Skills - visible by 0.20
-    const softSkillsOpacity = useTransform(progress, [0.15, 0.20], [0, 1]);
-    const softSkillsY = useTransform(progress, [0.15, 0.20], [20, 0]);
+    const items = [
+        {
+            title: "User Research",
+            icon: <Search size={28} />,
+            desc: "Understanding target audience & behaviors.",
+            detail: {
+                role: "Understand who the user is (age, habits, goals) and what stops them from engaging.",
+                train: "Pick a real site (e.g. Spotify), ask 3 people to do a task, and record where they struggle.",
+                responsibility: "Turn observations into clear design decisions."
+            }
+        },
+        {
+            title: "Wireframing",
+            icon: <Layout size={28} />,
+            desc: "Structuring page layouts & user journeys.",
+            detail: {
+                role: "Design page layouts, buttons, and how a user moves from screen to screen.",
+                train: "Learn Figma auto-layout. Re-design a bad landing page focusing only on flow.",
+                responsibility: "Make the experience fast, clear, and persuasive."
+            }
+        },
+        {
+            title: "Prototyping",
+            icon: <PenTool size={28} />,
+            desc: "Creating interactive clickable models.",
+            detail: {
+                role: "Build realistic models to test ideas before coding.",
+                train: "Create a clickable prototype in Figma that links 5+ screens together.",
+                responsibility: "Simulate the final product to catch errors early."
+            }
+        },
+        {
+            title: "Visual Design",
+            icon: <Eye size={28} />,
+            desc: "Typography, color theory, and layout.",
+            detail: {
+                role: "Apply UI design principles to wireframes. Create a visual hierarchy that guides the eye.",
+                train: "Copy an interface you love pixel-by-pixel to understand spacing and typography.",
+                responsibility: "Create a professional, trustworthy aesthetic."
+            }
+        },
+        {
+            title: "Usability Testing",
+            icon: <UserCheck size={28} />,
+            desc: "Validating designs with real users.",
+            detail: {
+                role: "Observe problems, A/B test layouts, and improve conversion rates.",
+                train: "Create two versions of a page (A vs B). Ask users which they prefer and why.",
+                responsibility: "Prove your design works better than previous versions."
+            }
+        },
+        {
+            title: "Hand-off & Collab",
+            icon: <Handshake size={28} />,
+            desc: "Working with devs & marketing teams.",
+            detail: {
+                role: "Explain designs clearly to developers and marketers.",
+                train: "Learn basic HTML/CSS. Practice explaining 'why' you made a design choice.",
+                responsibility: "Bridge the gap between creative ideas and working products."
+            }
+        }
+    ];
 
     return (
         <div className="h-full w-full py-10 px-4 flex flex-col items-center justify-center">
@@ -70,50 +97,61 @@ export function Skills() {
                 style={{ opacity: titleOpacity }}
                 className="text-4xl md:text-5xl font-bold text-white mb-10 text-center shrink-0"
             >
-                Skills Required
+                Skills & Training
             </motion.h2>
 
-            <div className="max-w-6xl w-full flex flex-col gap-10">
-                {/* Technical Skills */}
-                <div className="w-full">
-                    <motion.h3 style={{ opacity: techRow1Opacity }} className="text-xl font-semibold text-emerald-400 mb-6 border-b border-white/10 pb-2 inline-block">Technical Skills</motion.h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <motion.div style={{ opacity: techRow1Opacity, y: techRow1Y }} className="contents">
-                            <SkillCard title="Design Tools" description="Figma, Adobe XD, Sketch, Photoshop" icon={<Figma size={28} />} />
-                            <SkillCard title="Prototyping" description="Wireframes & interactive prototypes" icon={<PenTool size={28} />} />
-                            <SkillCard title="User Research" description="Surveys, interviews, testing" icon={<Search size={28} />} />
-                        </motion.div>
-                        <motion.div style={{ opacity: techRow2Opacity, y: techRow2Y }} className="contents">
-                            <SkillCard title="Info Architecture" description="Structuring content logically" icon={<Layout size={28} />} />
-                            <SkillCard title="Front-End" description="Basic HTML/CSS knowledge" icon={<Code size={28} />} />
-                            <SkillCard title="Accessibility" description="WCAG/AODA standards" icon={<Eye size={28} />} />
-                        </motion.div>
-                    </div>
-                </div>
+            <div className="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {items.map((item, idx) => (
+                    <Dialog key={idx}>
+                        <DialogTrigger asChild>
+                            <div className="group relative bg-neutral-900/40 border border-white/5 p-6 rounded-2xl cursor-pointer hover:bg-neutral-800/60 hover:border-white/10 transition-all duration-300">
+                                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity text-neutral-400">
+                                    <ArrowUpRight size={20} />
+                                </div>
 
-                {/* Soft Skills */}
-                <motion.div style={{ opacity: softSkillsOpacity, y: softSkillsY }}>
-                    <h3 className="text-xl font-semibold text-purple-400 mb-6 border-b border-white/10 pb-2 inline-block">Soft Skills</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div className="p-4 rounded-xl bg-neutral-900 border border-white/5 hover:border-purple-500/50 transition-colors">
-                            <MessageSquare className="text-purple-400 mb-2" size={20} />
-                            <h4 className="text-base font-bold text-white">Communication</h4>
-                        </div>
-                        <div className="p-4 rounded-xl bg-neutral-900 border border-white/5 hover:border-purple-500/50 transition-colors">
-                            <Heart className="text-purple-400 mb-2" size={20} />
-                            <h4 className="text-base font-bold text-white">Empathy</h4>
-                        </div>
-                        <div className="p-4 rounded-xl bg-neutral-900 border border-white/5 hover:border-purple-500/50 transition-colors">
-                            <Lightbulb className="text-purple-400 mb-2" size={20} />
-                            <h4 className="text-base font-bold text-white">Problem Solving</h4>
-                        </div>
-                        <div className="p-4 rounded-xl bg-neutral-900 border border-white/5 hover:border-purple-500/50 transition-colors">
-                            <Handshake className="text-purple-400 mb-2" size={20} />
-                            <h4 className="text-base font-bold text-white">Teamwork</h4>
-                        </div>
-                    </div>
-                </motion.div>
+                                <div className="mb-4 text-emerald-400 group-hover:text-emerald-300 transition-colors">
+                                    {item.icon}
+                                </div>
+
+                                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-emerald-50 transition-colors">{item.title}</h3>
+                                <p className="text-neutral-400 text-sm leading-relaxed pr-6">{item.desc}</p>
+                            </div>
+                        </DialogTrigger>
+
+                        <DialogContent className="bg-neutral-950 border-neutral-800 text-neutral-100 sm:max-w-md">
+                            <DialogHeader>
+                                <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+                                    <span className="text-emerald-400">{item.icon}</span>
+                                    {item.title}
+                                </DialogTitle>
+                                <DialogDescription className="text-neutral-400 text-base">
+                                    {item.desc}
+                                </DialogDescription>
+                            </DialogHeader>
+
+                            <div className="space-y-6 pt-4">
+                                <section>
+                                    <span className="text-[10px] font-black uppercase text-neutral-500 tracking-[0.2em] block mb-2">Daily Tasks</span>
+                                    <p className="text-sm text-neutral-200 leading-relaxed">{item.detail.role}</p>
+                                </section>
+
+                                <section className="bg-emerald-950/20 p-4 rounded-xl border border-emerald-500/10">
+                                    <span className="text-[10px] font-black uppercase text-emerald-500/70 tracking-[0.2em] block mb-2">Practical Training</span>
+                                    <p className="text-sm text-emerald-100/80 leading-relaxed">{item.detail.train}</p>
+                                </section>
+
+                                <section>
+                                    <span className="text-[10px] font-black uppercase text-neutral-500 tracking-[0.2em] block mb-2">Core Responsibility</span>
+                                    <p className="text-white font-medium italic text-sm leading-relaxed border-l-2 border-emerald-500/50 pl-3">
+                                        &quot;{item.detail.responsibility}&quot;
+                                    </p>
+                                </section>
+                            </div>
+                        </DialogContent>
+                    </Dialog>
+                ))}
             </div>
         </div>
     );
 }
+

@@ -1,40 +1,95 @@
 "use client";
-import React from "react";
-import { CheckCircle2 } from "lucide-react";
-import { TextShimmer } from "@/components/ui/text-shimmer";
+import React from 'react';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+import {
+    Search,
+    Layout,
+    TestTube2,
+    Handshake,
+} from "lucide-react";
 
-const duties = [
-    { title: "User Research", desc: "Understanding the needs of target audiences" },
-    { title: "Wireframe Creation", desc: "Building foundational structure of interfaces" },
-    { title: "Prototyping", desc: "Turning designs into clickable models that can be tested" },
-    { title: "Usability Testing", desc: "Collecting user feedback and iterating on designs" },
-    { title: "Visual Design", desc: "Choosing layout, typography and visual elements" },
-    { title: "Collaboration", desc: "Aligning designs with developers, product, marketing teams" },
-    { title: "Accessibility", desc: "Ensuring usability across platforms and devices" },
+// Define the icon type.
+type IconType = React.ElementType;
+
+export interface FeatureItem {
+    id: string;
+    icon: IconType;
+    title: string;
+    description: string;
+}
+
+const duties: FeatureItem[] = [
+    {
+        id: "user-research",
+        icon: Search,
+        title: "User Research",
+        description: "Identify target audience habits & find blockers through data-backed discovery.",
+    },
+    {
+        id: "layout-design",
+        icon: Layout,
+        title: "Layout Design",
+        description: "Build wireframes, navigation, and user flows that create clear journeys.",
+    },
+    {
+        id: "continuous-testing",
+        icon: TestTube2,
+        title: "Continuous Testing",
+        description: "A/B test layouts and iterate based on feedback to validate performance.",
+    },
+    {
+        id: "agency-sync",
+        icon: Handshake,
+        title: "Agency Sync",
+        description: "Sync with Devs and Marketing teams daily to bridge ideas and execution.",
+    },
 ];
 
 export function Duties() {
     return (
-        <div className="min-h-[80vh] bg-black w-full flex flex-col items-center justify-center py-24 px-4">
-            <div className="mb-12">
-                <TextShimmer className="text-4xl md:text-5xl font-bold" duration={3}>
-                    Expected Duties & Responsibilities
-                </TextShimmer>
-            </div>
+        <section
+            className="py-24 bg-black text-neutral-100 flex flex-col items-center justify-center min-h-screen"
+        >
+            <div className="max-w-6xl mx-auto px-4 w-full">
+                {/* Section Header */}
+                <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium uppercase tracking-wider">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                        Core Scope
+                    </div>
+                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
+                        Core Responsibilities
+                    </h2>
+                    <p className="text-neutral-500 text-lg">
+                        Structured workflows designed to bridge user needs with business goals.
+                    </p>
+                </div>
 
-            <div className="max-w-3xl w-full">
-                <ul className="space-y-6">
-                    {duties.map((duty, idx) => (
-                        <li key={idx} className="flex items-start gap-4 group">
-                            <CheckCircle2 className="text-emerald-500 mt-1 shrink-0 group-hover:scale-110 transition-transform" />
-                            <div>
-                                <h3 className="text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">{duty.title}</h3>
-                                <p className="text-neutral-400">{duty.desc}</p>
-                            </div>
-                        </li>
+                {/* Features Grid */}
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                    {duties.map((feature) => (
+                        <Card
+                            key={feature.id}
+                            className="flex flex-col h-full bg-neutral-900/50 border-white/10 transition-all duration-300 hover:bg-neutral-900 hover:border-emerald-500/30 hover:shadow-2xl hover:-translate-y-1 group"
+                        >
+                            <CardHeader className="pb-4">
+                                <div className="mb-4 p-3 w-fit rounded-xl bg-white/5 text-white border border-white/10 group-hover:bg-emerald-500/10 group-hover:text-emerald-400 transition-colors duration-300">
+                                    <feature.icon className="h-6 w-6" aria-hidden="true" />
+                                </div>
+                                <CardTitle className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">
+                                    {feature.title}
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent className="flex-grow">
+                                <CardDescription className="text-sm text-neutral-400 leading-relaxed group-hover:text-neutral-300 transition-colors">
+                                    {feature.description}
+                                </CardDescription>
+                            </CardContent>
+                        </Card>
                     ))}
-                </ul>
+                </div>
             </div>
-        </div>
+        </section>
     );
 }

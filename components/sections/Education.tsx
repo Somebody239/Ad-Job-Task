@@ -1,5 +1,5 @@
 "use client";
-import { GraduationCap, BookOpen, Award } from "lucide-react";
+import { GraduationCap, BookOpen, Award, Brain, Laptop } from "lucide-react";
 import { useScrollSection } from "@/components/ui/sticky-scroll-section";
 import { useTransform, motion, useMotionValue } from "framer-motion";
 
@@ -8,80 +8,124 @@ export function Education() {
     const defaultProgress = useMotionValue(0);
     const progress = sectionProgress || defaultProgress;
 
-    // Adjusted for 160vh container (Content reveals 0.05 to 0.20, hold 0.20-0.28)
+    // Adjusted for 150vh container (Content reveals 0.05 to 0.18)
 
-    // All content must be visible by 0.20 to enjoy hold phase
+    const titleOpacity = useTransform(progress, [0.05, 0.08], [0, 1]);
+    const titleY = useTransform(progress, [0.05, 0.08], [15, 0]);
 
-    // 1. Title: 0.05 - 0.09
-    const titleOpacity = useTransform(progress, [0.05, 0.09], [0, 1]);
-    const titleY = useTransform(progress, [0.05, 0.09], [15, 0]);
+    const formalOpacity = useTransform(progress, [0.08, 0.11], [0, 1]);
+    const formalY = useTransform(progress, [0.08, 0.11], [15, 0]);
 
-    // 2. Formal: 0.09 - 0.13
-    const formalOpacity = useTransform(progress, [0.09, 0.13], [0, 1]);
-    const formalY = useTransform(progress, [0.09, 0.13], [15, 0]);
+    const collegeOpacity = useTransform(progress, [0.11, 0.14], [0, 1]);
+    const collegeY = useTransform(progress, [0.11, 0.14], [15, 0]);
 
-    // 3. College: 0.13 - 0.17
-    const collegeOpacity = useTransform(progress, [0.13, 0.17], [0, 1]);
-    const collegeY = useTransform(progress, [0.13, 0.17], [15, 0]);
 
-    // 4. Alternative: 0.17 - 0.20
-    const altOpacity = useTransform(progress, [0.17, 0.20], [0, 1]);
-    const altY = useTransform(progress, [0.17, 0.20], [15, 0]);
 
     return (
         <div className="h-full w-full flex flex-col items-center justify-center relative py-10 overflow-hidden">
-            <div className="max-w-5xl w-full px-4 flex flex-col justify-center h-full">
-                <motion.h2
+            <div className="max-w-6xl w-full px-4 flex flex-col justify-center h-full">
+                <motion.div
                     style={{ opacity: titleOpacity, y: titleY }}
-                    className="text-4xl md:text-5xl font-bold text-white mb-8 flex items-center gap-4 shrink-0"
+                    className="mb-8 shrink-0"
                 >
-                    <GraduationCap className="h-10 w-10 text-emerald-400" />
-                    Education Required
-                </motion.h2>
+                    <div className="flex items-center gap-4 mb-2">
+                        <div className="flex gap-2 text-emerald-400">
+                            <Brain className="h-8 w-8" />
+                            <GraduationCap className="h-8 w-8" />
+                            <Laptop className="h-8 w-8" />
+                        </div>
+                        <h2 className="text-4xl md:text-5xl font-bold text-white">
+                            Education Pathways
+                        </h2>
+                    </div>
+                    <p className="text-lg text-neutral-400 max-w-3xl">
+                        To become a UX/UI Designer, you typically need post-secondary education in design, digital media, interaction design, or human-computer interaction. Ontario offers many relevant programs, including diploma and degree pathways. These programs teach essential skills such as UX research, wireframing, visual design, and user testing. Many designers also supplement with intensive bootcamps and online courses to build real portfolios.
+                    </p>
+                </motion.div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-white/90">
                     <motion.div
                         style={{ opacity: formalOpacity, y: formalY }}
-                        className="space-y-4 border-l-2 border-white/20 pl-6"
+                        className="space-y-6 border-l-2 border-white/20 pl-6"
                     >
-                        <h3 className="text-2xl font-bold text-emerald-400">Formal Education</h3>
-                        <p className="text-lg leading-relaxed text-neutral-300">
-                            Bachelor's degree in design, digital media, interaction design, or HCI.
-                            Employers value degrees like <span className="text-white font-bold">Visual Arts</span> or <span className="text-white font-bold">Digital Media</span>.
-                        </p>
+                        <div>
+                            <h3 className="text-2xl font-bold text-emerald-400 mb-4">College & University Programs</h3>
+                            <ul className="space-y-3 text-base text-neutral-300">
+                                <li className="flex items-start gap-2">
+                                    <Award className="h-4 w-4 mt-1 text-emerald-400 shrink-0" />
+                                    <div>
+                                        <a href="https://www.fanshawec.ca/" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-emerald-300 underline decoration-white/30 hover:decoration-emerald-300 transition-colors">Fanshawe College</a>
+                                        <span className="block text-sm text-neutral-500">UX Design (Graduate Certificate)</span>
+                                    </div>
+                                </li>
+                                <li className="flex items-start gap-2">
+                                    <Award className="h-4 w-4 mt-1 text-emerald-400 shrink-0" />
+                                    <div>
+                                        <a href="https://www.georgebrown.ca/programs/interactive-media-management-program-postgraduate-g412" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-emerald-300 underline decoration-white/30 hover:decoration-emerald-300 transition-colors">George Brown</a>
+                                        <span className="block text-sm text-neutral-500">Interactive Media Management</span>
+                                    </div>
+                                </li>
+                                <li className="flex items-start gap-2">
+                                    <Award className="h-4 w-4 mt-1 text-emerald-400 shrink-0" />
+                                    <div>
+                                        <a href="https://mediaarts.humber.ca/programs/ux-design.html" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-emerald-300 underline decoration-white/30 hover:decoration-emerald-300 transition-colors">Humber College</a>
+                                        <span className="block text-sm text-neutral-500">User Experience (UX) Design</span>
+                                    </div>
+                                </li>
+                                <li className="flex items-start gap-2">
+                                    <Award className="h-4 w-4 mt-1 text-emerald-400 shrink-0" />
+                                    <div>
+                                        <a href="https://www.ocadu.ca/academics/undergraduate/digital-futures" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-emerald-300 underline decoration-white/30 hover:decoration-emerald-300 transition-colors">OCAD University</a>
+                                        <span className="block text-sm text-neutral-500">Digital Futures / Environmental Design</span>
+                                    </div>
+                                </li>
+                                <li className="flex items-start gap-2">
+                                    <Award className="h-4 w-4 mt-1 text-emerald-400 shrink-0" />
+                                    <div>
+                                        <a href="https://www.mohawkcollege.ca/" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-emerald-300 underline decoration-white/30 hover:decoration-emerald-300 transition-colors">Mohawk College</a>
+                                        <span className="block text-sm text-neutral-500">Digital Design & Development</span>
+                                    </div>
+                                </li>
+                                <li className="flex items-start gap-2">
+                                    <Award className="h-4 w-4 mt-1 text-emerald-400 shrink-0" />
+                                    <div>
+                                        <a href="https://www.sheridancollege.ca/programs/honours-bachelor-of-interaction-design" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-emerald-300 underline decoration-white/30 hover:decoration-emerald-300 transition-colors">Sheridan College</a>
+                                        <span className="block text-sm text-neutral-500">Interaction Design</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
                     </motion.div>
 
                     <motion.div
                         style={{ opacity: collegeOpacity, y: collegeY }}
-                        className="space-y-4 border-l-2 border-white/20 pl-6"
+                        className="space-y-6 border-l-2 border-white/20 pl-6"
                     >
-                        <h3 className="text-2xl font-bold text-emerald-400">College / Certificate</h3>
-                        <ul className="space-y-2 text-base text-neutral-300">
-                            <li className="flex items-start gap-2">
-                                <Award className="h-4 w-4 mt-1 text-emerald-400 shrink-0" />
-                                <div><strong className="text-white">Fanshawe</strong> – UX Design (Grad Cert)</div>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <Award className="h-4 w-4 mt-1 text-emerald-400 shrink-0" />
-                                <div><strong className="text-white">McMaster</strong> – UX/UI Professional</div>
-                            </li>
-                            <li className="flex items-start gap-2">
-                                <Award className="h-4 w-4 mt-1 text-emerald-400 shrink-0" />
-                                <div><strong className="text-white">Sheridan</strong> – Interaction Design</div>
-                            </li>
-                        </ul>
-                    </motion.div>
-
-                    <motion.div
-                        style={{ opacity: altOpacity, y: altY }}
-                        className="space-y-4 border-l-2 border-white/20 pl-6 md:col-span-2"
-                    >
-                        <h3 className="text-2xl font-bold text-emerald-400 flex items-center gap-2">
-                            <BookOpen className="h-6 w-6" /> Alternative Pathways
-                        </h3>
-                        <p className="text-lg text-neutral-300">
-                            Intensive bootcamps (Figma, Adobe XD) are widely used to build practical skills and portfolios.
-                        </p>
+                        <div>
+                            <h3 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
+                                <BookOpen className="h-6 w-6 text-emerald-400" /> Alternative Pathways
+                            </h3>
+                            <ul className="space-y-4 text-base text-neutral-300">
+                                <li className="group">
+                                    <a href="https://careerfoundry.com/en/courses/become-a-ux-designer/" target="_blank" rel="noopener noreferrer" className="block p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors border border-white/5 hover:border-emerald-500/50">
+                                        <strong className="text-emerald-300 group-hover:text-emerald-400 block mb-1">Online UX Bootcamps</strong>
+                                        <span className="text-sm">Intensive courses like <em>CareerFoundry</em> or <em>Springboard</em> that focus on portfolio building.</span>
+                                    </a>
+                                </li>
+                                <li className="group">
+                                    <div className="block p-3 rounded-lg bg-white/5 border border-white/5">
+                                        <strong className="text-emerald-300 block mb-1">Self-Taught & Certifications</strong>
+                                        <span className="text-sm">Learn tools like <strong>Figma</strong> and <strong>Adobe XD</strong> via YouTube or official certifications.</span>
+                                    </div>
+                                </li>
+                                <li className="group">
+                                    <div className="block p-3 rounded-lg bg-white/5 border border-white/5">
+                                        <strong className="text-emerald-300 block mb-1">Portfolio Projects</strong>
+                                        <span className="text-sm">Re-designing existing apps or creating concept projects is crucial for hiring.</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
                     </motion.div>
                 </div>
             </div>
