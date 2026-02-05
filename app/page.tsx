@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { Description } from "@/components/sections/Description";
 import { Education } from "@/components/sections/Education";
 import { Skills } from "@/components/sections/Skills";
 import { Duties } from "@/components/sections/Duties";
@@ -15,28 +16,33 @@ export default function Home() {
       </StickyScrollSection>
 
       <StickyScrollSection index={1}>
-        <Education />
+        <Description />
       </StickyScrollSection>
 
       <StickyScrollSection index={2}>
-        <Skills />
+        <Education />
       </StickyScrollSection>
 
       <StickyScrollSection index={3}>
-        <Duties />
+        <Skills />
       </StickyScrollSection>
 
       <StickyScrollSection index={4}>
-        <Interactions />
+        <Duties />
       </StickyScrollSection>
 
       <StickyScrollSection index={5}>
-        <SalaryJobAd />
+        <Interactions />
       </StickyScrollSection>
 
       <StickyScrollSection index={6}>
+        <SalaryJobAd />
+      </StickyScrollSection>
+
+      <StickyScrollSection index={7}>
         <Summary />
       </StickyScrollSection>
     </main>
   );
 }
+

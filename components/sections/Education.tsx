@@ -75,21 +75,21 @@ export function Education() {
                                 <li className="flex items-start gap-2">
                                     <Award className="h-4 w-4 mt-1 text-emerald-400 shrink-0" />
                                     <div>
-                                        <a href="https://www.ocadu.ca/academics/undergraduate/digital-futures" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-emerald-300 underline decoration-white/30 hover:decoration-emerald-300 transition-colors">OCAD University</a>
+                                        <a href="https://admissions.ocadu.ca/program/digital-futures" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-emerald-300 underline decoration-white/30 hover:decoration-emerald-300 transition-colors">OCAD University</a>
                                         <span className="block text-sm text-neutral-500">Digital Futures / Environmental Design</span>
                                     </div>
                                 </li>
                                 <li className="flex items-start gap-2">
                                     <Award className="h-4 w-4 mt-1 text-emerald-400 shrink-0" />
                                     <div>
-                                        <a href="https://www.mohawkcollege.ca/" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-emerald-300 underline decoration-white/30 hover:decoration-emerald-300 transition-colors">Mohawk College</a>
+                                        <a href="https://www.mohawkcollege.ca/centre-for-teaching-learning-innovation/innovation-projects/course-design-development-projects" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-emerald-300 underline decoration-white/30 hover:decoration-emerald-300 transition-colors">Mohawk College</a>
                                         <span className="block text-sm text-neutral-500">Digital Design & Development</span>
                                     </div>
                                 </li>
                                 <li className="flex items-start gap-2">
                                     <Award className="h-4 w-4 mt-1 text-emerald-400 shrink-0" />
                                     <div>
-                                        <a href="https://www.sheridancollege.ca/programs/honours-bachelor-of-interaction-design" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-emerald-300 underline decoration-white/30 hover:decoration-emerald-300 transition-colors">Sheridan College</a>
+                                        <a href="https://www.sheridancollege.ca/programs/bachelor-of-interaction-design" target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-emerald-300 underline decoration-white/30 hover:decoration-emerald-300 transition-colors">Sheridan College</a>
                                         <span className="block text-sm text-neutral-500">Interaction Design</span>
                                     </div>
                                 </li>

@@ -27,23 +27,28 @@ export function SalaryJobAd() {
                     <div className="absolute top-0 right-0 bg-emerald-500 text-black text-xs font-bold px-3 py-1 rounded-bl-lg">LIVE</div>
                     <h3 className="text-xl font-bold text-white mb-2 flex items-center gap-2">
                         <Briefcase className="text-emerald-400 h-5 w-5" />
-                        Example Job Listing
+                        Job Opportunity
                     </h3>
                     <div className="text-neutral-300 space-y-4 text-sm leading-relaxed">
-                        <p className="font-semibold text-white text-lg">Senior UI/UX Designer <span className="text-neutral-500 text-sm font-normal">— Insight Global (Toronto)</span></p>
+                        <p className="font-semibold text-white text-lg">Technical UX/UI Designer <span className="text-neutral-500 text-sm font-normal">— DataStealth (Mississauga)</span></p>
 
                         <ul className="list-disc pl-4 space-y-1 text-neutral-400">
-                            <li>10+ years experience sought</li>
-                            <li>Designing dashboards, improving workflows</li>
-                            <li>Proficient with Figma, Adobe XD, Accessibility</li>
-                            <li>Collaborate with business stakeholders</li>
+                            <li>5+ years Product Design (UX/UI) experience</li>
+                            <li>Transform complex security challenges into clear UX</li>
+                            <li>Proficiency in Figma & Systems Thinking</li>
+                            <li>Hybrid work environment</li>
                         </ul>
 
                         <div className="pt-4 border-t border-white/10 flex justify-between items-center">
-                            <span className="text-emerald-400 font-bold">$59 - $74 / hour</span>
-                            <button className="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-md text-sm transition-colors cursor-not-allowed">
+                            <span className="text-emerald-400 font-bold">$120k - $150k / year</span>
+                            <a
+                                href="https://ca.indeed.com/viewjob?jk=f736aa91ce4ce518&from=shareddesktop_copy"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 px-4 py-2 rounded-md text-sm transition-colors"
+                            >
                                 Apply Now
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
